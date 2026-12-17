@@ -9,6 +9,9 @@ appsettings.*.local.json
 *.pfx
 *.key
 
+# Private notes with passwords
+IMPORTANT_NOTES.txt
+
 # .NET
 bin/
 obj/
@@ -20,6 +23,7 @@ coverage/
 # Node
 node_modules/
 dist/
+.wrangler/
 *.local
 *.tsbuildinfo
 npm-debug.log*

@@ -97,6 +97,7 @@ frontend/src/state/           cart, checkout state machine, lab
 frontend/src/pages/           Home, Search, Product, Checkout, Order confirmation, My Orders
 scripts/                      What the .cmd files run
 render.yaml                   Backend hosting settings
+frontend/wrangler.jsonc       Website hosting settings
 ```
 
 Migrations and the catalogue are applied when the backend starts. To add or change products, edit
@@ -108,7 +109,7 @@ To add a migration:
 ## Put it online
 
 This uses the free plans of [Neon](https://neon.com) (database), [Render](https://render.com) (backend) and
-[Cloudflare Pages](https://pages.cloudflare.com) (website). Push this folder to a GitHub repository first.
+[Cloudflare Workers](https://workers.cloudflare.com) (website). Push this folder to a GitHub repository first.
 
 1. **Neon:** create a project in the Singapore region. Press **Connect**, turn **Connection pooling** off and copy the
    address that starts with `postgresql://`. It contains the password, so never commit it.
@@ -117,17 +118,19 @@ This uses the free plans of [Neon](https://neon.com) (database), [Render](https:
    - `Cors__AllowedOrigins__0`: `https://example.com` for now
 
    When it is live, `https://<your-service>.onrender.com/health` says `ok`.
-3. **Cloudflare Pages:** connect the repository with these settings:
+3. **Cloudflare:** under **Workers & Pages**, create an application from the repository with these settings:
 
    | Setting | Value |
    |---|---|
-   | Root directory | `frontend` |
+   | Project name | `amazon-2077` |
    | Build command | `npm run build` |
-   | Build output directory | `dist` |
-   | Environment variable `VITE_API_URL` | `https://<your-service>.onrender.com` |
+   | Deploy command | `npx wrangler deploy` |
+   | Advanced settings > Path | `frontend` |
+   | Advanced settings > Variable `VITE_API_URL` | `https://<your-service>.onrender.com` |
 
+   `frontend/wrangler.jsonc` holds the rest.
 4. **Render again:** under **Environment**, change `Cors__AllowedOrigins__0` to your website's address, such as
-   `https://amazon-2077.pages.dev`, and save.
+   `https://amazon-2077.<your-account>.workers.dev`, and save.
 
 The free backend sleeps after 15 minutes without visitors. The next visitor waits about a minute while it wakes up, and the
 shop tells them so. Tables and products are created on the first start.
