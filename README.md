@@ -2,11 +2,21 @@
 
 **Live site:** https://amazon-2077.amirhamza11170.workers.dev
 
-An online shop that sells everything from a ৳45 pen to a satellite: 71 products in 10 departments, with search
-suggestions, filters, deals, product pages, live stock, a cart, checkout and order history. However often a customer
-clicks, refreshes or retries, one checkout creates exactly one order, and stock can never go below zero.
-
 The live backend is on a free plan and sleeps when nobody is visiting, so the first visit can take about a minute to load.
+
+A full-stack e-commerce website.
+
+## Features
+
+- Product catalogue with departments, search suggestions, filters and sorting
+- Product pages with live stock and discounts
+- Shopping cart, checkout and order history
+- Duplicate order protection: double clicks, refreshes and retries create only one order
+- Overselling protection: stock can never go below zero
+- Reliability Lab for testing duplicate requests and slow or lost connections
+- Responsive design for desktop and mobile
+
+## Tech stack
 
 React 19, TypeScript, Tailwind CSS 4 and Vite · ASP.NET Core 10 · PostgreSQL 17 with EF Core
 
