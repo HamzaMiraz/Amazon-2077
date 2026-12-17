@@ -2,8 +2,6 @@
 
 **Live site:** https://amazon-2077.amirhamza11170.workers.dev
 
-The live backend is on a free plan and sleeps when nobody is visiting, so the first visit can take about a minute to load.
-
 A full-stack e-commerce website.
 
 ## Features
@@ -146,8 +144,7 @@ This uses the free plans of [Neon](https://neon.com) (database), [Render](https:
 4. **Render again:** under **Environment**, change `Cors__AllowedOrigins__0` to your website's address, such as
    `https://amazon-2077.<your-account>.workers.dev`, and save.
 
-The free backend sleeps after 15 minutes without visitors. The next visitor waits about a minute while it wakes up, and the
-shop tells them so. Tables and products are created on the first start.
+Tables and products are created on the first start.
 
 ## Before using this for real customers
 
