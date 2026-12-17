@@ -1,0 +1,37 @@
+# Local tools, caches, database files and backups (all kept inside this folder)
+.tools/
+
+# Secrets and local settings: never commit these
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.pfx
+*.key
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+TestResults/
+coverage/
+
+# Node
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+npm-debug.log*
+
+# Database dumps and logs
+*.dump
+*.bak
+*.log
+
+# Editors and operating systems
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

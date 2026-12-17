@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Amazon2077.Api/Amazon2077.Api.csproj" />
+  <Project Path="Amazon2077.Api.Tests/Amazon2077.Api.Tests.csproj" />
+</Solution>

@@ -1,0 +1,23 @@
+# Backend on Render. Setup steps are in README.md under "Put it online".
+services:
+  - type: web
+    name: amazon-2077-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Amazon2077.Api/Dockerfile
+    dockerContext: ./backend/Amazon2077.Api
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - backend/Amazon2077.Api/**
+    envVars:
+      - key: ASPNETCORE_HTTP_PORTS
+        value: "10000"
+      - key: ReliabilityLab__Enabled
+        value: "true"
+      # Render asks for these two. Never write their values in this file.
+      - key: ConnectionStrings__Default
+        sync: false
+      - key: Cors__AllowedOrigins__0
+        sync: false

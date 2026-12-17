@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/anek-latin/standard.css';
+@import '@fontsource-variable/anek-bangla/wght.css';
+
+@theme {
+  /* Anek Bangla supplies the taka sign; both faces are drawn as one family. */
+  --font-sans: 'Anek Latin Variable', 'Anek Bangla Variable', system-ui, sans-serif;
+
+  --color-accent: #ff6b4a;
+  --color-accent-deep: #f2502c;
+  --color-ink: #14102b;
+  --color-muted: #5b5772;
+  --color-line: #dcd9e8;
+  --color-mist: #f0eef7;
+  --color-brand: #3d2bd1;
+  --color-brand-deep: #2b1c9e;
+  --color-chili: #c4183c;
+  --color-good: #0b7a4b;
+  --color-night: #17114a;
+  --color-night-soft: #241b69;
+  --color-page: #e9e6f3;
+
+  --radius-card: 10px;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-page);
+    -webkit-font-smoothing: antialiased;
+    scrollbar-gutter: stable;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  select,
+  label:has(input) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@utility display {
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+  border-radius: 10px;
+  font-weight: 650;
+  transition: background-color 120ms;
+}
+
+@utility btn-primary {
+  background: var(--color-accent);
+  color: var(--color-ink);
+  &:hover:not(:disabled) {
+    background: var(--color-accent-deep);
+  }
+  &:disabled {
+    background: var(--color-line);
+    color: var(--color-muted);
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-dark {
+  background: var(--color-night);
+  color: white;
+  &:hover:not(:disabled) {
+    background: var(--color-brand-deep);
+  }
+  &:disabled {
+    background: var(--color-line);
+    color: var(--color-muted);
+    cursor: not-allowed;
+  }
+}
+
+@utility link {
+  color: var(--color-brand);
+  &:hover {
+    color: var(--color-chili);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@utility btn-quiet {
+  background: var(--color-mist);
+  &:hover:not(:disabled) {
+    background: var(--color-line);
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #b3aecb;
+  border-radius: 10px;
+  background: white;
+  &[aria-invalid='true'] {
+    border-color: var(--color-chili);
+  }
+}
+
+/* Home page banner: each slide is a row of slanted photos, the first one large. Pointing at or focusing another enlarges that one. */
+.hero {
+  position: relative;
+  height: clamp(240px, 34vw, 480px);
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  transition: opacity 700ms ease;
+  &[inert] {
+    opacity: 0;
+  }
+}
+
+.hero-strip {
+  display: flex;
+  gap: 6px;
+  height: 100%;
+  margin-inline: -2rem;
+
+  > li {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    container-type: size;
+    transform: skewX(-7deg);
+    transition: flex-grow 600ms cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  &:not(:has(> li:is(:hover, :focus-within))) > li:first-child,
+  > li:is(:hover, :focus-within) {
+    flex-grow: 4;
+  }
+  a {
+    position: relative;
+    display: block;
+    height: 100%;
+  }
+  a:focus-visible {
+    outline: 4px solid var(--color-accent);
+    outline-offset: -4px;
+  }
+  img {
+    /* Stands upright inside the slanted frame, so it has to be wider by the slant: tan(7deg) of the height. */
+    position: absolute;
+    inset: 0 -6.5cqh;
+    width: calc(100% + 13cqh);
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    transform: skewX(7deg);
+  }
+  @media (width < 48rem) {
+    margin-inline: -1rem;
+    > li:nth-child(n + 5) {
+      display: none;
+    }
+  }
+}
+
+dialog.drawer {
+  margin: 0 0 0 auto;
+  width: min(430px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  &::backdrop {
+    background: rgb(20 16 43 / 0.6);
+  }
+  &[open] {
+    animation: slide-in 180ms ease-out;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
